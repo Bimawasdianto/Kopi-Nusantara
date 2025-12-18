@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kopi Nusantara - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Kopi Nusantara</h1>
+        <p>Mengenal Dunia Kopi dari Sabang sampai Merauke</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="artikel.html">Artikel</a>
+        <a href="resep.html">Resep</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="kontak.html">Kontak</a>
+
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Selamat Datang di Kopi Nusantara</h2>
+
+            <p style="font-size: 16px; line-height: 1.8;">
+                Kopi Nusantara adalah blog yang membahas kekayaan kopi Indonesia dari berbagai daerah.
+                Mulai dari Aceh dengan kopi Gayo yang khas, sampai Papua dengan cita rasa unik yang
+                nggak kalah nikmat.
+                <br><br>
+                Indonesia dikenal sebagai salah satu negara penghasil kopi terbaik di dunia.
+                Setiap daerah punya karakter rasa yang berbeda, dipengaruhi oleh iklim, tanah,
+                dan cara pengolahannya.
+                <br><br>
+                Melalui blog ini, kamu bisa mengenal sejarah kopi, jenis-jenis kopi lokal,
+                proses pengolahan, sampai tips menikmati kopi dengan cara yang lebih maksimal.
+                <br><br>
+                Yuk, jelajahi dunia kopi Nusantara dan temukan cerita di balik setiap cangkir kopi.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 Dunia Perkopian.
+    </div>
+
+    <script>
+        const footer = document.querySelector(".footer");
+        footer.classList.add("show");
+
+        let lastScroll = window.pageYOffset;
+
+        window.addEventListener("scroll", () => {
+            let currentScroll = window.pageYOffset;
+
+            if (currentScroll > lastScroll) {
+                footer.classList.remove("show");
+            } else {
+                footer.classList.add("show");
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+
+</body>
+</html>

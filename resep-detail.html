@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Resep Kopi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .detail-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0 120px;
+    }
+
+    .detail-card {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      max-width: 850px;
+      width: 100%;
+    }
+
+    .detail-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .detail-card h2 {
+      margin-bottom: 15px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 22px;
+      background: #4a2e1f;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Detail Resep</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resep.html">Resep</a>
+</nav>
+
+<div class="detail-wrapper">
+  <div class="detail-card" id="kontenResep"></div>
+</div>
+
+<div class="footer">
+  © 2025 Blog Kopi.
+</div>
+
+<script>
+const dataResep = {
+  espresso: {
+    judul: "Espresso",
+    gambar: "espresso.jpg",
+    bahan: [
+      "18–20 gram kopi bubuk",
+      "Air panas"
+    ],
+    cara: [
+      "Giling kopi hingga halus",
+      "Masukkan ke portafilter",
+      "Ekstraksi 25–30 detik",
+      "Sajikan hangat"
+    ]
+  },
+  latte: {
+    judul: "Latte",
+    gambar: "latte3.jpg",
+    bahan: [
+      "1 shot espresso",
+      "200 ml susu panas",
+      "Foam susu"
+    ],
+    cara: [
+      "Seduh espresso",
+      "Panaskan susu",
+      "Tuang susu ke espresso",
+      "Tambahkan foam di atas"
+    ]
+  },
+  cappuccino: {
+    judul: "Cappuccino",
+    gambar: "cappucino.jpg",
+    bahan: [
+      "1 shot espresso",
+      "Susu panas",
+      "Foam susu tebal"
+    ],
+    cara: [
+      "Seduh espresso",
+      "Tambahkan susu panas",
+      "Tambahkan foam susu"
+    ]
+  },
+  mocha: {
+    judul: "Mocha",
+    gambar: "mocca.jpg",
+    bahan: [
+      "1 shot espresso",
+      "Coklat bubuk",
+      "Susu panas"
+    ],
+    cara: [
+      "Campur coklat dengan espresso",
+      "Tambahkan susu panas",
+      "Aduk rata"
+    ]
+  },
+  americano: {
+    judul: "Americano",
+    gambar: "americano.jpg",
+    bahan: [
+      "1 shot espresso",
+      "Air panas"
+    ],
+    cara: [
+      "Seduh espresso",
+      "Tambahkan air panas"
+    ]
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const key = params.get("resep");
+const resep = dataResep[key];
+
+let html = "<p>Resep tidak ditemukan.</p>";
+
+if (resep) {
+  html = `
+    <img src="${resep.gambar}">
+    <h2>${resep.judul}</h2>
+
+    <h3>Bahan</h3>
+    <ul>${resep.bahan.map(b => `<li>${b}</li>`).join("")}</ul>
+
+    <h3>Cara Membuat</h3>
+    <ol>${resep.cara.map(c => `<li>${c}</li>`).join("")}</ol>
+
+    <a href="resep.html" class="btn-back">⟵ Kembali ke Resep</a>
+  `;
+}
+
+document.getElementById("kontenResep").innerHTML = html;
+</script>
+
+</body>
+</html>

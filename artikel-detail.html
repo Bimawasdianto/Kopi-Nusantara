@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Artikel</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .detail-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0 120px;
+    }
+
+    .detail-card {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 14px;
+      max-width: 850px;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .detail-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .detail-card h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .tanggal {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .detail-card p {
+      font-size: 17px;
+      line-height: 1.9;
+      text-align: justify;
+      margin-bottom: 15px;
+    }
+
+    .btn-kembali {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: #4a2e1f;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Detail Artikel</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="artikel.html">Artikel</a>
+  <a href="resep.html">Resep</a>
+  <a href="tentang.html">Tentang</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+
+<div class="detail-wrapper">
+  <div class="detail-card">
+    <img id="gambar">
+    <h2 id="judul"></h2>
+    <div class="tanggal" id="tanggal"></div>
+    <div id="isi"></div>
+    <a href="artikel.html" class="btn-kembali">⟵ Kembali ke Artikel</a>
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 Blog Kopi.
+</div>
+
+<script>
+/* DATA ARTIKEL */
+const dataArtikel = {
+  gayo: {
+    judul: "Kopi Robusta",
+    gambar: "kopi1.JPG",
+    tanggal: "12 Juni 2025",
+    isi: `
+      <p>Kopi robusta (Coffea canephora) merupakan keturunan beberapa spesies kopi yang tumbuh baik di ketinggian 400-700 mdpl, temperatur 21-24 °C dengan bulan kering 3-4 bulan secara berturut-turut dan 3-4 kali hujan kiriman. Kualitas buah lebih rendah dari kopi arabika dan liberika.</p>
+      <p>Kopi robusta mewakili antara 40% dan 45% dari produksi kopi global, sebagian besar sisanya adalah Coffea arabica. Terdapat beberapa perbedaan komposisi biji kopi dari C. arabica dan C. robusta.Biji dari C. robusta cenderung memiliki tingkat keasaman yang lebih rendah, lebih pahit, dan rasa yang lebih berkayu dan sedikit rasa buah dibandingkan dengan biji C. arabica.</p>
+    `
+  },
+  toraja: {
+    judul: "Kopi Toraja",
+    gambar: "kopi2.JPG",
+    tanggal: "13 Juni 2025",
+    isi: `
+      <p>Kopi Toraja dikenal dengan karakter earthy dan kompleks.</p>
+      <p>Proses tradisional membuat cita rasanya khas dan unik.</p>
+    `
+  },
+  kintamani: {
+    judul: "Kopi Arabica",
+    gambar: "kopi3.JPG",
+    tanggal: "14 Juni 2025",
+    isi: `
+      <p>Kopi arabika (Coffea arabica), juga dikenal sebagai kopi arab, kopi semak arab, atau kopi gunung, adalah spesies dari genus Coffea. Spesies ini diyakini sebagai spesies kopi pertama yang dibudidayakan, dan merupakan kultivar dominan, mewakili sekitar 60% dari produksi kopi global. Jenis kopi lain yang banyak dibudidayakan adalah kopi robusta (C. canephora) (kurang asam, lebih pahit, dan lebih berkafein tinggi dibanding kopi arabika). Kopi arabika berasal dari Ethiopia. Kopi ini tercatat pertama kali dibudidayakan di Yaman, dan didokumentasikan pada abad ke-12. Coffea arabica disebut (būnn) dalam bahasa Arab, yang diambil dari bahasa Oromo "Buna".</p>
+    `
+  },
+  wamena: {
+    judul: "Kopi Papua Wamena",
+    gambar: "kopi4.jpg",
+    tanggal: "15 Juni 2025",
+    isi: `
+      <p>Kopi Wamena terkenal halus dan tidak pahit.</p>
+      <p>Aroma floral dan body ringan.</p>
+    `
+  },
+  lampung: {
+    judul: "Kopi Lampung",
+    gambar: "kopi5.jpg",
+    tanggal: "16 Juni 2025",
+    isi: `
+      <p>Kopi Lampung identik dengan robusta kuat.</p>
+      <p>Sering dipakai untuk kopi tubruk.</p>
+    `
+  },
+  jawa: {
+    judul: "Kopi Jawa",
+    gambar: "kopi6.jpeg",
+    tanggal: "17 Juni 2025",
+    isi: `
+      <p>Kopi Jawa punya sejarah panjang sejak kolonial.</p>
+      <p>Rasa klasik dan seimbang.</p>
+    `
+  }
+};
+
+/* AMBIL PARAMETER */
+const params = new URLSearchParams(window.location.search);
+const key = params.get("artikel");
+
+/* TAMPILKAN */
+if (dataArtikel[key]) {
+  document.getElementById("judul").innerText = dataArtikel[key].judul;
+  document.getElementById("gambar").src = dataArtikel[key].gambar;
+  document.getElementById("tanggal").innerText = "Diposting " + dataArtikel[key].tanggal;
+  document.getElementById("isi").innerHTML = dataArtikel[key].isi;
+} else {
+  document.getElementById("judul").innerText = "Artikel tidak ditemukan";
+}
+</script>
+
+</body>
+</html>

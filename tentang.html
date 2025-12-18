@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tentang Blog Kopi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Tentang Kami</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="artikel.html">Artikel</a>
+  <a href="resep.html">Resep</a>
+  <a href="tentang.html">Tentang</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>Tentang Blog Kopi Nusantara</h2>
+
+    <p style="font-size:16px; line-height:1.8;">
+      Blog Kopi Nusantara dibuat sebagai media informasi dan edukasi
+      seputar kopi Indonesia dari berbagai daerah.
+      Mulai dari Sabang sampai Merauke, setiap wilayah punya karakter
+      kopi yang unik dan cerita yang menarik.
+      <br><br>
+      Indonesia merupakan salah satu negara penghasil kopi terbaik
+      di dunia. Faktor alam, iklim tropis, dan kearifan lokal petani
+      menjadikan kopi Nusantara memiliki cita rasa yang khas.
+      <br><br>
+      Melalui blog ini, kami ingin mengajak pembaca untuk lebih
+      mengenal jenis-jenis kopi lokal, proses pengolahan,
+      serta budaya minum kopi yang berkembang di Indonesia.
+      <br><br>
+      Semoga Blog Kopi Nusantara bisa menjadi referensi,
+      inspirasi, dan teman ngopi kamu setiap hari.
+    </p>
+
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 Dunia Perkopian.
+</div>
+
+<script>
+const footer = document.querySelector(".footer");
+footer.classList.add("show");
+
+let lastScroll = window.pageYOffset;
+window.addEventListener("scroll", () => {
+  let currentScroll = window.pageYOffset;
+  footer.classList.toggle("show", currentScroll < lastScroll);
+  lastScroll = currentScroll;
+});
+</script>
+
+</body>
+</html>

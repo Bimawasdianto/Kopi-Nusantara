@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Resep Kopi</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+   #searchBox {
+  width: 80%;
+  padding: 12px;
+  margin: 0 auto 25px auto;
+  display: block;
+  border-radius: 25px;
+  border: 1px solid #aaa;
+  font-size: 16px;
+}
+
+
+    #gridResep {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .resep-card {
+      background: rgba(255,255,255,0.88);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .resep-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .resep-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .resep-card h3 {
+      padding: 15px;
+      margin: 0;
+      text-align: center;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Resep Kopi</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="artikel.html">Artikel</a>
+  <a href="resep.html">Resep</a>
+  <a href="tentang.html">Tentang</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+
+<div class="container">
+
+  <input type="text" id="searchBox" placeholder="Cari resep kopi..." onkeyup="cariResep()">
+
+  <div id="gridResep">
+
+    <div class="resep-card" onclick="bukaResep('espresso')">
+      <img src="espresso.jpg">
+      <h3>Espresso</h3>
+    </div>
+
+    <div class="resep-card" onclick="bukaResep('latte')">
+      <img src="latte3.jpg">
+      <h3>Latte</h3>
+    </div>
+
+    <div class="resep-card" onclick="bukaResep('cappuccino')">
+      <img src="Cappucino.jpg">
+      <h3>Cappuccino</h3>
+    </div>
+
+    <div class="resep-card" onclick="bukaResep('mocha')">
+      <img src="mocca.jpg">
+      <h3>Mocha</h3>
+    </div>
+
+    <div class="resep-card" onclick="bukaResep('americano')">
+      <img src="americano.jpg">
+      <h3>Americano</h3>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2025 Blog Kopi.
+</div>
+
+<script>
+function bukaResep(nama) {
+  window.location.href = "resep-detail.html?resep=" + nama;
+}
+
+function cariResep() {
+  let keyword = document.getElementById("searchBox").value.toLowerCase();
+  document.querySelectorAll(".resep-card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(keyword)
+      ? "block" : "none";
+  });
+}
+</script>
+
+
+<div class="footer">
+  © 2025 Dunia Perkopian.
+</div>
+
+<script>
+const footer = document.querySelector(".footer");
+
+footer.classList.add("show");
+
+let lastScroll = window.pageYOffset;
+
+window.addEventListener("scroll", () => {
+  let currentScroll = window.pageYOffset;
+
+  if (currentScroll > lastScroll) {
+    footer.classList.remove("show");
+  } else {
+    footer.classList.add("show");
+  }
+
+  lastScroll = currentScroll;
+});
+</script>
+
+</body>
+</html>

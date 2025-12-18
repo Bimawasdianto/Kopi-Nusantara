@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Artikel Kopi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Artikel Kopi</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="artikel.html">Artikel</a>
+  <a href="resep.html">Resep</a>
+  <a href="tentang.html">Tentang</a>
+  <a href="kontak.html">Kontak</a>
+</nav>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <div class="artikel-search" style="text-align:center; margin-bottom:25px;">
+    <input type="text" id="searchArtikel" placeholder="Cari artikel kopi..."
+      style="width:80%; padding:12px; border-radius:25px; border:1px solid #aaa; font-size:16px;">
+  </div>
+
+  <!-- GRID -->
+  <div class="artikel-grid" id="artikelGrid">
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=gayo">
+        <img src="kopi1.JPG">
+        <h2>Kopi Robusta</h2>
+        <p>Kuat, pahit, sering dengan aroma kacang-kacangan, kayu, atau cokelat, sedikit lebih sedikit gula & lebih banyak kafein daripada Arabika.</p>
+      </a>
+    </div>
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=toraja">
+        <img src="kopi2.jpg">
+        <h2>Kopi Toraja</h2>
+        <p>Kopi dengan karakter earthy dan kompleks dari Sulawesi.</p>
+      </a>
+    </div>
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=kintamani">
+        <img src="kopi3.JPG">
+        <h2>Kopi Arabica</h2>
+        <p>Halus, kaya, kompleks, sering ada sentuhan buah atau bunga, dengan keasaman lebih tinggi.</p>
+      </a>
+    </div>
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=wamena">
+        <img src="kopi4.jpg">
+        <h2>Kopi Papua Wamena</h2>
+        <p>Rasa halus dan lembut dengan aroma floral.</p>
+      </a>
+    </div>
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=lampung">
+        <img src="kopi5.jpg">
+        <h2>Kopi Lampung</h2>
+        <p>Robusta kuat dan bold favorit kopi tubruk.</p>
+      </a>
+    </div>
+
+    <div class="artikel-card">
+      <a href="artikel-detail.html?artikel=jawa">
+        <img src="kopi6.jpeg">
+        <h2>Kopi Jawa</h2>
+        <p>Kopi klasik dengan keseimbangan rasa dan aroma rempah.</p>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 Dunia Perkopian.
+</div>
+
+<script>
+/* FOOTER */
+const footer = document.querySelector(".footer");
+footer.classList.add("show");
+
+let lastScroll = window.pageYOffset;
+window.addEventListener("scroll", () => {
+  let currentScroll = window.pageYOffset;
+  footer.classList.toggle("show", currentScroll < lastScroll);
+  lastScroll = currentScroll;
+});
+
+/* SEARCH */
+document.getElementById("searchArtikel").addEventListener("keyup", function () {
+  let keyword = this.value.toLowerCase();
+  let cards = document.querySelectorAll(".artikel-card");
+
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(keyword) ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
